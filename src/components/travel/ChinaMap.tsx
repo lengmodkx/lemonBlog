@@ -32,30 +32,30 @@ interface MapPalette {
 }
 
 const LIGHT: MapPalette = {
-  unvisitedArea: '#f4f4f5',
+  unvisitedArea: '#ede4d8',
   visitedArea: (r) => {
-    // indigo ramp: light for few photos, deep accent for many
-    const stops = ['#c7d2fe', '#a5b4fc', '#818cf8', '#6366f1', '#4f46e5'];
+    // ember ramp: light cream for few photos, molten orange for many
+    const stops = ['#ffd7c5', '#ffb296', '#ff8a63', '#f2683a', '#d64719'];
     return stops[Math.min(stops.length - 1, Math.floor(r * stops.length))];
   },
-  border: '#e4e4e7',
-  label: '#a1a1aa',
-  cityLabel: '#3f3f46',
-  dot: '#4f46e5',
-  dotHighlight: '#4338ca',
+  border: '#d9cdc0',
+  label: '#8a7c70',
+  cityLabel: '#3f2c22',
+  dot: '#d64719',
+  dotHighlight: '#a83813',
 };
 
 const DARK: MapPalette = {
-  unvisitedArea: '#1c1c22',
+  unvisitedArea: '#1c1612',
   visitedArea: (r) => {
-    const stops = ['#312e81', '#3730a3', '#4338ca', '#6366f1', '#818cf8'];
+    const stops = ['#3b1c12', '#5a2716', '#8b3218', '#c4451d', '#ff6b3d'];
     return stops[Math.min(stops.length - 1, Math.floor(r * stops.length))];
   },
-  border: '#27272a',
-  label: '#52525b',
-  cityLabel: '#d4d4d8',
-  dot: '#818cf8',
-  dotHighlight: '#a5b4fc',
+  border: '#33261f',
+  label: '#756558',
+  cityLabel: '#cfc0ae',
+  dot: '#ff7b57',
+  dotHighlight: '#ffb08f',
 };
 
 export default function ChinaMap({

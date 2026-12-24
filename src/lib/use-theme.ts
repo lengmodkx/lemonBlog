@@ -2,13 +2,13 @@
 
 import { useSyncExternalStore } from 'react';
 
-const getServerSnapshot = () => false;
+const getServerSnapshot = () => true;
 
 const getSnapshot = () => {
   if (typeof window === 'undefined') return false;
   const savedTheme = localStorage.getItem('theme');
   if (savedTheme) return savedTheme === 'dark';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return true;
 };
 
 const subscribe = (callback: () => void) => {
