@@ -22,6 +22,24 @@ export function getReadingTime(content: string): number {
 }
 
 /**
+ * A short, plain-text excerpt for listings (no markdown or code fences).
+ */
+function buildPostExcerpt(content: string, maxLength = 150): string {
+  const plain = content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^#{1,6}.*$/gm, ' ')
+    .replace(/[*_`>#]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (plain.length <= maxLength) return plain;
+  return `${plain.slice(0, maxLength).trim()}…`;
+}
+
+/**
  * Convert relative image paths to absolute paths for static export
  * Relative paths like "img/xxx.jpg" become "/articles/img/xxx.jpg"
  * Also supports per-article images in content/articles/{slug}/img/
@@ -128,7 +146,7 @@ export function extractFirstImage(content: string): string | null {
  */
 export function removeFirstImage(content: string): string {
   // Remove only the first img tag (not all images)
-  let cleaned = content.replace(/<img\s+[^>]*src=["']([^"']+)["'][^>]*>/i, '');
+  const cleaned = content.replace(/<img\s+[^>]*src=["']([^"']+)["'][^>]*>/i, '');
 
   return cleaned.trim();
 }
@@ -200,6 +218,8 @@ export function getAllPosts(): Post[] {
         author: data.author || 'Anonymous',
         tags,
         category,
+        excerpt: buildPostExcerpt(content),
+        readingTime: getReadingTime(content),
         coverImage,
         layout: data.layout === 'review' ? 'review' : 'default',
       };
@@ -340,4 +360,3 @@ export function getPostsByCategory(category?: string): Post[] {
 
   return allPosts.filter((post) => post.category === category);
 }
-

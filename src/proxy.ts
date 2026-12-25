@@ -39,9 +39,9 @@ function isAllowedReferer(referer: string | null): boolean {
   return ALLOWED_ORIGINS.some((origin) => referer.includes(origin));
 }
 
-function isRateLimited(ip: string, limit: number): boolean {
+function isRateLimited(key: string, limit: number): boolean {
   const now = Date.now();
-  const timestamps = ipRequestCounts.get(ip) || [];
+  const timestamps = ipRequestCounts.get(key) || [];
   const windowStart = now - RATE_LIMIT_WINDOW_MS;
   const recent = timestamps.filter((t) => t > windowStart);
 
@@ -50,7 +50,7 @@ function isRateLimited(ip: string, limit: number): boolean {
   }
 
   recent.push(now);
-  ipRequestCounts.set(ip, recent);
+  ipRequestCounts.set(key, recent);
 
   // Simple cleanup to prevent unbounded growth.
   if (ipRequestCounts.size > 10_000) {
@@ -80,7 +80,7 @@ export function proxy(request: NextRequest) {
       return new NextResponse('Forbidden: invalid referer', { status: 403 });
     }
 
-    if (isRateLimited(ip, IMAGE_RATE_LIMIT)) {
+    if (isRateLimited(`${ip}:image`, IMAGE_RATE_LIMIT)) {
       return new NextResponse('Too Many Requests', { status: 429 });
     }
 
@@ -88,7 +88,7 @@ export function proxy(request: NextRequest) {
   }
 
   // Best-effort general rate limit for everything else.
-  if (isRateLimited(ip, GENERAL_RATE_LIMIT)) {
+  if (isRateLimited(`${ip}:general`, GENERAL_RATE_LIMIT)) {
     return new NextResponse('Too Many Requests', { status: 429 });
   }
 
@@ -99,4 +99,3 @@ export const config = {
   // Apply to all routes except Next.js static assets (JS/CSS).
   matcher: ['/((?!_next/static|favicon.ico|apple-icon.jpg).*)'],
 };
-

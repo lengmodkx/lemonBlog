@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemon Blog / 第二轮首页方向提案</title>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/instrument-serif.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("assets/fonts/noto-serif-sc.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+    :root {
+      --paper: #f2efe8;
+      --ink: #1d1b18;
+      --muted: #716b62;
+      --line: rgba(29, 27, 24, 0.16);
+      --rose: #b8757d;
+      --serif-cn: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --serif: "Instrument Serif", var(--serif-cn);
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif-cn);
+      background:
+        radial-gradient(1000px 600px at 88% -5%, rgba(207, 155, 148, 0.14), transparent 64%),
+        var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    ::selection { background: rgba(184, 117, 125, 0.24); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .wrap { width: min(1320px, calc(100% - 80px)); margin-inline: auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 46px 0 38px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .kicker {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-family: var(--serif-cn);
+      font-size: clamp(2.3rem, 4.7vw, 4.4rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+    }
+    h1 em {
+      color: var(--rose);
+      font-family: var(--serif);
+      font-size: 1.08em;
+      font-weight: 400;
+    }
+    header p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif-cn);
+      font-size: 0.9rem;
+      line-height: 1.95;
+    }
+    main { padding: 36px 0 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #faf8f3;
+      transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--ink);
+      box-shadow: 0 24px 60px rgba(29, 27, 24, 0.12);
+    }
+    .shot {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #e7e3da;
+    }
+    .shot > img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1440 / 1000;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .card:hover .shot > img { transform: scale(1.02); }
+    .phone {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      width: 82px;
+      overflow: hidden;
+      border: 4px solid #faf8f3;
+      border-radius: 15px;
+      background: #111;
+      box-shadow: 0 16px 36px rgba(29, 27, 24, 0.3);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 390 / 844;
+      object-fit: cover;
+      object-position: top;
+    }
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 28px 8px 8px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .letter {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+    }
+    .swatches { display: flex; gap: 5px; }
+    .swatches i {
+      display: block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(29, 27, 24, 0.18);
+      border-radius: 50%;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: var(--serif-cn);
+      font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+    .card h2 small {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .card p {
+      margin: 16px 0 20px;
+      color: var(--muted);
+      font-family: var(--serif-cn);
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+    .points {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-family: var(--serif-cn);
+      font-size: 0.86rem;
+      line-height: 1.9;
+    }
+    .points li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .points li::before {
+      content: "";
+      position: absolute;
+      top: 0.78em;
+      left: 0;
+      width: 6px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      margin-top: auto;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 2px;
+      color: var(--paper);
+      font-family: var(--serif-cn);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-decoration: none;
+      background: var(--ink);
+      transition: background 0.22s ease, transform 0.22s ease;
+    }
+    .btn:hover { background: #38332e; transform: translateY(-2px); }
+    .text-link {
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--serif-cn);
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+    .text-link:hover { color: var(--muted); border-color: var(--muted); }
+    .note {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 46px;
+      margin: 68px 0 0;
+      padding: 28px 0 34px;
+      border-top: 1px solid var(--ink);
+    }
+    .note h2 {
+      margin: 0;
+      font-family: var(--serif-cn);
+      font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+    .note p, .note li {
+      color: var(--muted);
+      font-family: var(--serif-cn);
+      font-size: 0.9rem;
+      line-height: 1.95;
+    }
+    .note p { margin: 0 0 12px; }
+    .note ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .note li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .note li::before {
+      content: "";
+      position: absolute;
+      top: 0.9em;
+      left: 0;
+      width: 6px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .note li a { color: var(--ink); }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    footer a { color: var(--ink); }
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: 1fr; }
+      .note { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 40px); }
+      header { padding: 34px 0 26px; gap: 18px; }
+      header p { max-width: none; }
+      main { padding-top: 24px; }
+      .card { padding: 10px; }
+      .card-body { padding: 22px 6px 6px; }
+      .phone { width: 66px; right: 10px; bottom: 10px; border-width: 3px; border-radius: 12px; }
+      .note { margin-top: 50px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="kicker">Lemon Blog / Reference round / 2026</p>
+        <h1>看了参考，<br>重新做了两套。</h1>
+      </div>
+      <p>
+        借用了 koimsurai.com 的深空天体与轨道导航，也借用了 chimneys.ai 的暖白纸感、摄影和中文衬线。
+        没有照搬，只留下它们共同的气质：少一点装饰，多一点氛围。
+      </p>
+    </header>
+
+    <main>
+      <div class="grid">
+        <article class="card">
+          <a class="shot" href="night-atlas.html" target="_blank" rel="noreferrer" aria-label="打开 Night Atlas 原型">
+            <img src="preview-night-atlas-top.png" alt="Night Atlas 夜航星图设计首页预览">
+            <span class="phone"><img src="preview-night-atlas-mobile-top.png" alt="Night Atlas 移动端预览"></span>
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="letter">01 / NIGHT ATLAS</span>
+              <span class="swatches" aria-hidden="true">
+                <i style="background:#050506"></i><i style="background:#d8bf9d"></i><i style="background:#eee8dd"></i><i style="background:#5d5851"></i>
+              </span>
+            </div>
+            <h2>夜航星图<small>Night Atlas</small></h2>
+            <p>深空黑、暖金、中文衬线，加一颗自己建模的带环星球。首屏没有卡片和按钮堆叠，只有星球、轨道和四个可以点的入口，安静，但记忆点很强。</p>
+            <ul class="points">
+              <li>WebGL 星球：缓慢自转、鼠标轻微视差</li>
+              <li>轨道导航：手记 / 作品 / 旅行 / 关于</li>
+              <li>正文延续深色，像一本排印讲究的夜间手记</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="night-atlas.html" target="_blank" rel="noreferrer">打开完整原型 ↗</a>
+              <a class="text-link" href="preview-night-atlas.png" target="_blank" rel="noreferrer">桌面全页截图</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="shot" href="afterglow.html" target="_blank" rel="noreferrer" aria-label="打开 Afterglow 原型">
+            <img src="preview-afterglow-top.png" alt="Afterglow 山水余温设计首页预览">
+            <span class="phone"><img src="preview-afterglow-mobile-top.png" alt="Afterglow 移动端预览"></span>
+          </a>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="letter">02 / AFTERGLOW</span>
+              <span class="swatches" aria-hidden="true">
+                <i style="background:#f4f1ea"></i><i style="background:#1c1a18"></i><i style="background:#cf8d94"></i><i style="background:#e9d7ce"></i>
+              </span>
+            </div>
+            <h2>山水余温<small>Afterglow</small></h2>
+            <p>暖白纸感、淡粉和墨色，中文衬线做大标题，旅行照片做主叙事。没有重色块，也没有夸张动效，靠留白、照片和字体撑起质感。</p>
+            <ul class="points">
+              <li>大幅摄影开场，接一段像手记扉页的句子</li>
+              <li>文章、项目、旅行、关于全部围绕摄影和文字排</li>
+              <li>纯 CSS 方案，落地轻、加载快、维护简单</li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="afterglow.html" target="_blank" rel="noreferrer">打开完整原型 ↗</a>
+              <a class="text-link" href="preview-afterglow.png" target="_blank" rel="noreferrer">桌面全页截图</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="note">
+        <h2>我借了什么，<br>又改了什么。</h2>
+        <div>
+          <p>
+            参考站真正好看的地方，不是某个具体组件，而是三件事：一个能记住的主视觉，非常克制的导航，以及中文衬线带来的个人气质。
+            所以这两个方案都尽量少放东西。Night Atlas 用一颗星球和轨道做首屏，Afterglow 用一张公路照片和一段大字做首屏。
+          </p>
+          <ul>
+            <li>Night Atlas 的星球是代码生成的，不是参考站的 Saturn 贴图；配色、文案和轨道入口都换成了 lemon 的内容。</li>
+            <li>Afterglow 用的是自己的公路照片和文章数据，没有使用参考站的樱花或文案。</li>
+            <li>两套都做了移动端；如果不确定选哪套，我会更推荐 Afterglow，稳、轻，也更贴合你现有的摄影和文章；Night Atlas 更有记忆点，但需要多花一点时间打磨 3D 性能。</li>
+            <li>第一轮的三套原型还在 <a href="../design-options/index.html" target="_blank" rel="noreferrer">这里</a>，可以直接对比。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Lemon Blog / Reference round / 2026</span>
+      <span>Night Atlas + Afterglow / Desktop + mobile</span>
+    </footer>
+  </div>
+</body>
+</html>

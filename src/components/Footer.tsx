@@ -1,5 +1,12 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+
 export default function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+
+  if (pathname === '/') return null;
 
   const socialLinks = [
     { name: 'GitHub', href: 'https://github.com/lengmodkx' },

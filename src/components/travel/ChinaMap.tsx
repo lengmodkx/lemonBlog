@@ -32,30 +32,30 @@ interface MapPalette {
 }
 
 const LIGHT: MapPalette = {
-  unvisitedArea: '#ede4d8',
+  unvisitedArea: '#eae4da',
   visitedArea: (r) => {
-    // ember ramp: light cream for few photos, molten orange for many
-    const stops = ['#ffd7c5', '#ffb296', '#ff8a63', '#f2683a', '#d64719'];
+    // atlas ramp: pale parchment for few photos, warm bronze for many
+    const stops = ['#f0e9dc', '#e5d8c1', '#d6c3a4', '#c4ab84', '#aa8a60'];
     return stops[Math.min(stops.length - 1, Math.floor(r * stops.length))];
   },
-  border: '#d9cdc0',
-  label: '#8a7c70',
-  cityLabel: '#3f2c22',
-  dot: '#d64719',
-  dotHighlight: '#a83813',
+  border: '#d6ccbd',
+  label: '#8c8173',
+  cityLabel: '#2f2922',
+  dot: '#8a5b30',
+  dotHighlight: '#6d4522',
 };
 
 const DARK: MapPalette = {
-  unvisitedArea: '#1c1612',
+  unvisitedArea: '#0d0c0e',
   visitedArea: (r) => {
-    const stops = ['#3b1c12', '#5a2716', '#8b3218', '#c4451d', '#ff6b3d'];
+    const stops = ['#2a2118', '#3b2c1d', '#503c26', '#72552f', '#a17a45'];
     return stops[Math.min(stops.length - 1, Math.floor(r * stops.length))];
   },
-  border: '#33261f',
-  label: '#756558',
-  cityLabel: '#cfc0ae',
-  dot: '#ff7b57',
-  dotHighlight: '#ffb08f',
+  border: '#2b2721',
+  label: '#6e665b',
+  cityLabel: '#d8d2c6',
+  dot: '#d8bf9d',
+  dotHighlight: '#f0dcc0',
 };
 
 export default function ChinaMap({
@@ -126,9 +126,9 @@ export default function ChinaMap({
       {
         tooltip: {
           trigger: 'item',
-          backgroundColor: isDark ? '#18181b' : '#ffffff',
-          borderColor: isDark ? '#27272a' : '#e4e4e7',
-          textStyle: { color: isDark ? '#fafafa' : '#18181b', fontSize: 12 },
+          backgroundColor: isDark ? '#0d0c0e' : '#ffffff',
+          borderColor: isDark ? '#2f2a24' : '#dfd6c8',
+          textStyle: { color: isDark ? '#eee8dd' : '#1c1a18', fontSize: 12 },
           formatter: (params: {
             seriesType?: string;
             name?: string;
@@ -161,14 +161,14 @@ export default function ChinaMap({
           emphasis: {
             label: { show: true, color: palette.cityLabel, fontSize: 11 },
             itemStyle: {
-              areaColor: isDark ? '#3f3f76' : '#ddd6fe',
+              areaColor: isDark ? '#2d2419' : '#e8dcc7',
             },
           },
           select: { disabled: true },
           regions: provinceRegions.map((r) => ({
             name: r.name,
             itemStyle: r.itemStyle,
-            emphasis: { itemStyle: { areaColor: isDark ? '#4c4c9e' : '#c7d2fe' } },
+            emphasis: { itemStyle: { areaColor: isDark ? '#3d3020' : '#dfcfb5' } },
           })),
         },
         series: [
@@ -192,7 +192,7 @@ export default function ChinaMap({
               },
             },
             label: {
-              show: true,
+              show: false,
               formatter: (p: { name?: string }) => p.name ?? '',
               color: palette.cityLabel,
               fontSize: 10,

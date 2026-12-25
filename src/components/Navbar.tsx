@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { List, Moon, Sun, X } from '@phosphor-icons/react';
@@ -20,8 +19,14 @@ export default function Navbar() {
   }
 
   useEffect(() => {
+    // The Night Atlas homepage is a deliberately dark experience. Inner
+    // pages keep the saved light/dark preference.
+    if (pathname === '/') {
+      document.documentElement.classList.add('dark');
+      return;
+    }
     document.documentElement.classList.toggle('dark', isDarkMode);
-  }, [isDarkMode]);
+  }, [isDarkMode, pathname]);
 
   const toggleDarkMode = () => {
     const newDarkMode = !isDarkMode;
@@ -39,21 +44,19 @@ export default function Navbar() {
     { name: 'About', href: '/about' },
   ];
 
+  if (pathname === '/') return null;
+
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden ring-1 ring-border group-hover:ring-accent transition-colors">
-              <Image
-                src="/images/avatar.jpg"
-                alt="lemon"
-                fill
-                sizes="36px"
-                className="object-cover"
-              />
-            </div>
-            <span className="font-semibold text-foreground tracking-tight">Lemon</span>
+          <Link href="/" className="flex items-baseline gap-2 group">
+            <span className="font-display text-2xl leading-none tracking-tight text-foreground">
+              lemon
+            </span>
+            <span className="hidden sm:inline text-[10px] tracking-[0.14em] text-muted-foreground">
+              / 手记
+            </span>
           </Link>
 
           {/* 桌面端：横排导航 */}
@@ -62,13 +65,19 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-sm transition-colors ${
+                className={`relative text-sm transition-colors ${
                   pathname === item.href
                     ? 'text-foreground font-medium'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {item.name}
+                {pathname === item.href && (
+                  <span
+                    className="absolute -bottom-2 left-0 right-0 h-px bg-accent"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             ))}
 
