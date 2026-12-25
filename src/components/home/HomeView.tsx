@@ -103,6 +103,7 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
   const headRef = useRef<HTMLElement>(null);
   const [planetReady, setPlanetReady] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const handlePlanetReady = useCallback(() => setPlanetReady(true), []);
 
   const shownPosts = posts.slice(0, HOME_NOTE_LIMIT);
@@ -151,17 +152,44 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
         <a className="brand" href="#top" aria-label="Lemon 首页">
           lemon<span className="brand-sub">/ 手记</span>
         </a>
-        <nav className="head-nav" aria-label="首页导航">
-          <a href="#writing">手记</a>
-          <a href="#work">作品</a>
-          <a href="#travel">旅行</a>
-          <a href="#about">关于</a>
+        <nav className={`head-nav${menuOpen ? ' open' : ''}`} id="home-nav" aria-label="主导航">
+          <a href="#top" aria-current="page" onClick={() => setMenuOpen(false)}>
+            Home
+          </a>
+          <Link href="/blog" onClick={() => setMenuOpen(false)}>
+            Posts
+          </Link>
+          <Link href="/projects" onClick={() => setMenuOpen(false)}>
+            Projects
+          </Link>
+          <Link href="/friends" onClick={() => setMenuOpen(false)}>
+            Friends
+          </Link>
+          <Link href="/travel" onClick={() => setMenuOpen(false)}>
+            Travel
+          </Link>
+          <Link href="/thoughts" onClick={() => setMenuOpen(false)}>
+            Thoughts
+          </Link>
+          <Link href="/about" onClick={() => setMenuOpen(false)}>
+            About
+          </Link>
         </nav>
         <div className="head-meta">
           <span>Hohhot</span>
           <i aria-hidden="true" />
           <Clock />
         </div>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-expanded={menuOpen}
+          aria-controls="home-nav"
+          aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? 'CLOSE' : 'MENU'}
+        </button>
       </header>
 
       <div className="home-main">
