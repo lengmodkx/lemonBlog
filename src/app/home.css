@@ -194,7 +194,7 @@ img { max-width: 100%; }
 .hero-copy {
       position: relative;
       z-index: 3;
-      width: clamp(310px, 34vw, 450px);
+      width: clamp(310px, 36vw, 500px);
       margin-left: clamp(24px, 5vw, 84px);
     }
 
@@ -222,7 +222,7 @@ h1 {
       margin: 0;
       color: var(--text);
       font-family: var(--serif-cn);
-      font-size: clamp(2.15rem, 3.25vw, 3.25rem);
+      font-size: clamp(2.15rem, 3.25vw, 3rem);
       font-weight: 400;
       letter-spacing: 0.015em;
       line-height: 1.55;
