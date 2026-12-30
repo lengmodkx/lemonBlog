@@ -6,7 +6,7 @@ export default function Footer() {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/2026' || pathname === '/blog/2026-annual-report') return null;
 
   const socialLinks = [
     { name: 'GitHub', href: 'https://github.com/lengmodkx' },

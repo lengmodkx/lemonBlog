@@ -34,6 +34,13 @@ export default function ArticleCard({ post }: ArticleCardProps) {
               Review
             </span>
           )}
+
+          {post.layout === 'annual' && (
+            <span className="inline-flex items-center gap-1 self-start text-xs font-medium text-accent bg-accent/10 px-2 py-0.5 rounded-full">
+              <Sparkle size={12} weight="fill" />
+              2026 年度
+            </span>
+          )}
         </div>
 
         <p className="text-muted-foreground text-sm line-clamp-2 sm:pl-[4.5rem]">

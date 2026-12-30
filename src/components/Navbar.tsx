@@ -41,10 +41,11 @@ export default function Navbar() {
     { name: 'Friends', href: '/friends' },
     { name: 'Travel', href: '/travel' },
     { name: 'Thoughts', href: '/thoughts' },
+    { name: '2026', href: '/2026' },
     { name: 'About', href: '/about' },
   ];
 
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/2026' || pathname === '/blog/2026-annual-report') return null;
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">

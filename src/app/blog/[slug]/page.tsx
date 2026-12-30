@@ -6,6 +6,7 @@ import TableOfContents from '@/components/TableOfContents';
 import ReadingProgress from '@/components/ReadingProgress';
 import GiscusComments from '@/components/GiscusComments';
 import ReviewPost from '@/components/review/ReviewPost';
+import AnnualReport2026 from '@/components/AnnualReport2026';
 import { ArrowLeft, Clock, Calendar } from '@phosphor-icons/react/dist/ssr';
 
 interface BlogPostPageProps {
@@ -41,6 +42,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   if (post.layout === 'review') {
     return <ReviewPost post={post} />;
+  }
+
+  if (post.layout === 'annual') {
+    return <AnnualReport2026 />;
   }
 
   const formattedDate = new Date(post.date).toLocaleDateString('en-US', {

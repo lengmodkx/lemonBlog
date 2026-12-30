@@ -3,7 +3,7 @@
 export const VALID_CATEGORIES = ['Tech', 'Reading', 'Life'] as const;
 export type Category = typeof VALID_CATEGORIES[number];
 
-export type PostLayout = 'default' | 'review';
+export type PostLayout = 'default' | 'review' | 'annual';
 
 export interface ReviewBlock {
   type: 'gallery' | 'video' | 'list' | 'insights';

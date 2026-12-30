@@ -19,7 +19,7 @@ export interface HomePost {
   tags: string[];
   category?: string;
   readingTime?: number;
-  layout?: 'default' | 'review';
+  layout?: 'default' | 'review' | 'annual';
 }
 
 export interface HomeViewProps {
@@ -171,6 +171,9 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
           <Link href="/thoughts" onClick={() => setMenuOpen(false)}>
             Thoughts
           </Link>
+          <Link href="/2026" onClick={() => setMenuOpen(false)}>
+            2026
+          </Link>
           <Link href="/about" onClick={() => setMenuOpen(false)}>
             About
           </Link>
@@ -290,6 +293,7 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
                         <h3>
                           {post.title}
                           {post.layout === 'review' && <span className="review-tag">Review</span>}
+                          {post.layout === 'annual' && <span className="review-tag">2026 年度</span>}
                         </h3>
                         {post.description && <p>{post.description}</p>}
                       </div>

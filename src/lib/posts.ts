@@ -221,7 +221,7 @@ export function getAllPosts(): Post[] {
         excerpt: buildPostExcerpt(content),
         readingTime: getReadingTime(content),
         coverImage,
-        layout: data.layout === 'review' ? 'review' : 'default',
+        layout: data.layout === 'review' ? 'review' : data.layout === 'annual' ? 'annual' : 'default',
       };
 
       return post;
@@ -292,7 +292,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
       ? data.tags.filter((tag: string) => !tag.startsWith('format/'))
       : [];
 
-    const layout = data.layout === 'review' ? 'review' : 'default';
+    const layout = data.layout === 'review' ? 'review' : data.layout === 'annual' ? 'annual' : 'default';
 
     const post: Post = {
       slug,
