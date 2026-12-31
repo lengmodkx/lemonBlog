@@ -1,6 +1,8 @@
 import { getAllCategories, getPostsByCategory } from '@/lib/posts';
 import ArticleCard from '@/components/ArticleCard';
 import CategoryFilter from '@/components/CategoryFilter';
+import BlogPageHeader from '@/components/blog-ui/BlogPageHeader';
+import AtlasCard from '@/components/blog-ui/AtlasCard';
 
 export const metadata = {
   title: 'Blog',
@@ -20,31 +22,33 @@ export default async function BlogPage({
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-5xl mx-auto px-6 py-16 md:py-20">
-        <header className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-semibold text-foreground tracking-tight mb-3">
-            All posts
-          </h1>
-          <p className="text-muted-foreground max-w-xl">
-            Notes on learning, thinking, and engineering practice.
-          </p>
-        </header>
+      <BlogPageHeader
+        indexLabel="01 · ARCHIVE / NOTES"
+        title="All"
+        accentWord="Posts"
+        description="Notes on learning, distributed systems, troubleshooting, and life along the road."
+        metric={{ value: posts.length, label: catParam ? `${catParam} Entries` : 'Total Entries' }}
+        showBack={false}
+      />
 
+      <div className="max-w-5xl mx-auto px-6 py-10 md:py-12">
         <CategoryFilter
           categories={categories}
           selectedCategory={catParam}
         />
 
         {posts.length > 0 ? (
-          <div className="bg-card rounded-xl border border-border px-6">
-            {posts.map((post) => (
-              <ArticleCard key={post.slug} post={post} />
-            ))}
-          </div>
+          <AtlasCard className="!px-6" spotlightIntensity={0.48} borderGlow={0.35}>
+            <div>
+              {posts.map((post) => (
+                <ArticleCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </AtlasCard>
         ) : (
-          <div className="text-center py-16 bg-card rounded-xl border border-border">
+          <AtlasCard className="!p-16 text-center" spotlightIntensity={0.35}>
             <p className="text-muted-foreground">No posts yet</p>
-          </div>
+          </AtlasCard>
         )}
       </div>
     </div>

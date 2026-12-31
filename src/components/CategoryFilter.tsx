@@ -1,6 +1,8 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import RubberSegment from '@/components/reactbits/RubberSegment';
+import { useIsDarkTheme } from '@/lib/use-theme';
 
 interface CategoryFilterProps {
   categories: string[];
@@ -13,6 +15,7 @@ export default function CategoryFilter({
 }: CategoryFilterProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const isDark = useIsDarkTheme();
 
   const updateFilter = (category?: string) => {
     const params = new URLSearchParams(searchParams);
@@ -21,32 +24,35 @@ export default function CategoryFilter({
     } else {
       params.delete('cat');
     }
-    router.push(`/blog?${params.toString()}`);
+    const qs = params.toString();
+    router.push(qs ? `/blog?${qs}` : '/blog');
   };
 
-  const allCategories = ['All', ...categories];
+  const items = [
+    { value: '__all__', label: 'All' },
+    ...categories.map((cat) => ({ value: cat, label: cat })),
+  ];
+
+  const activeValue = selectedCategory && categories.includes(selectedCategory)
+    ? selectedCategory
+    : '__all__';
 
   return (
-    <div className="mb-10">
-      <div className="flex flex-wrap gap-2">
-        {allCategories.map((cat) => {
-          const isSelected =
-            cat === 'All' ? !selectedCategory : selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              onClick={() => updateFilter(cat === 'All' ? undefined : cat)}
-              className={`px-4 py-1.5 text-sm rounded-full transition-colors ${
-                isSelected
-                  ? 'bg-accent text-accent-foreground font-medium'
-                  : 'bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80'
-              }`}
-            >
-              {cat}
-            </button>
-          );
-        })}
-      </div>
+    <div className="mb-8 overflow-x-auto pb-1">
+      <RubberSegment
+        items={items}
+        value={activeValue}
+        onChange={(val) => updateFilter(val === '__all__' ? undefined : val)}
+        trackColor={isDark ? '#121114' : '#eae4da'}
+        thumbColor={isDark ? '#d8bf9d' : '#8a5b30'}
+        textColor={isDark ? '#948e84' : '#756e63'}
+        activeTextColor={isDark ? '#1c150d' : '#fffaf2'}
+        size="sm"
+        radius={999}
+        inset={4}
+        equalSlots={false}
+        aria-label="筛选文章分类"
+      />
     </div>
   );
 }

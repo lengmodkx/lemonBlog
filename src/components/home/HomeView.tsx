@@ -6,6 +6,18 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import PhotoLightbox from '@/components/travel/PhotoLightbox';
+import LightRays from '@/components/reactbits/LightRays';
+import BlurText from '@/components/reactbits/BlurText';
+import ShinyText from '@/components/reactbits/ShinyText';
+import DecryptedText from '@/components/reactbits/DecryptedText';
+import Magnet from '@/components/reactbits/Magnet';
+import SpotlightCard from '@/components/reactbits/SpotlightCard';
+import GlareHover from '@/components/reactbits/GlareHover';
+import CircularText from '@/components/reactbits/CircularText';
+import ClickSpark from '@/components/reactbits/ClickSpark';
+import CountUp from '@/components/reactbits/CountUp';
+import AtlasStarButton from '@/components/blog-ui/AtlasStarButton';
+import { useMotionOK } from '@/components/blog-ui/useMotionOK';
 import { photoUrl } from '@/lib/photo-url';
 import type { TravelPhoto } from '@/types/travel';
 
@@ -38,6 +50,13 @@ interface FeaturedProject {
 }
 
 const HOME_NOTE_LIMIT = 4;
+
+const ORBIT_STATIONS = [
+  { id: 'notes', href: '#writing', cn: '手记', en: 'NOTES', phaseOffset: -2.72 },
+  { id: 'work', href: '#work', cn: '作品', en: 'WORK', phaseOffset: -1.15 },
+  { id: 'travel', href: '#travel', cn: '旅行', en: 'TRAVEL', phaseOffset: 0.42 },
+  { id: 'about', href: '#about', cn: '关于', en: 'ABOUT', phaseOffset: 1.99 },
+] as const;
 
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
@@ -104,7 +123,85 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
   const [planetReady, setPlanetReady] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasDragged, setHasDragged] = useState(false);
+  const motionOK = useMotionOK();
   const handlePlanetReady = useCallback(() => setPlanetReady(true), []);
+
+  // 60fps elliptical orbital motion for the 4 desktop navigation stations (zero React re-renders)
+  const orbitNodeRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const orbitAngleRef = useRef(0);
+  const orbitSpeedRef = useRef(0.16);
+  const orbitPausedRef = useRef(false);
+
+  const handleOrbitNudge = useCallback((deltaRadians: number) => {
+    orbitAngleRef.current += deltaRadians;
+  }, []);
+
+  const handleFirstDrag = useCallback(() => {
+    setHasDragged(true);
+  }, []);
+
+  useEffect(() => {
+    if (!motionOK) return;
+
+    const RX = 39.5; // % of orbit-stage width
+    const RY = 27.5; // % of orbit-stage height
+    const TILT = -0.28; // -16deg matching Saturn's rings
+    const cosT = Math.cos(TILT);
+    const sinT = Math.sin(TILT);
+    const BASE_SPEED = 0.16; // rad/s (~39s full orbit, calm and unmistakably alive)
+
+    const applyPositions = () => {
+      const isDesktop = window.innerWidth > 900;
+      ORBIT_STATIONS.forEach((station, idx) => {
+        const el = orbitNodeRefs.current[idx];
+        if (!el) return;
+        if (!isDesktop) {
+          el.style.left = '';
+          el.style.top = '';
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.style.zIndex = '';
+          return;
+        }
+        const a = orbitAngleRef.current + station.phaseOffset;
+        const ex = RX * Math.cos(a);
+        const ey = RY * Math.sin(a);
+        const x = 50 + ex * cosT - ey * sinT;
+        const y = 50 + ex * sinT + ey * cosT;
+        const depth = Math.sin(a); // -1 (far back) .. +1 (front)
+        const scale = 0.92 + 0.12 * ((depth + 1) * 0.5);
+        const opacity = 0.68 + 0.32 * ((depth + 1) * 0.5);
+        el.style.left = `${x.toFixed(2)}%`;
+        el.style.top = `${y.toFixed(2)}%`;
+        el.style.transform = `translate3d(-50%, -50%, 0) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = depth >= 0 ? '4' : '2';
+      });
+    };
+
+    applyPositions();
+
+    let rafId = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      const targetSpeed = orbitPausedRef.current ? 0 : BASE_SPEED;
+      orbitSpeedRef.current += (targetSpeed - orbitSpeedRef.current) * 0.1;
+      orbitAngleRef.current += orbitSpeedRef.current * dt;
+      applyPositions();
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+
+    const onResize = () => applyPositions();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [motionOK]);
 
   const shownPosts = posts.slice(0, HOME_NOTE_LIMIT);
   const year = posts[0]?.date?.slice(0, 4) ?? '2026';
@@ -147,6 +244,13 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
   }, []);
 
   return (
+    <ClickSpark
+      sparkColor="#d8bf9d"
+      sparkSize={8}
+      sparkRadius={16}
+      sparkCount={6}
+      duration={420}
+    >
     <div className="night-atlas js" id="top" ref={rootRef}>
       <header className="site-head" ref={headRef}>
         <a className="brand" href="#top" aria-label="Lemon 首页">
@@ -171,7 +275,7 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
           <Link href="/thoughts" onClick={() => setMenuOpen(false)}>
             Thoughts
           </Link>
-          <Link href="/2026" onClick={() => setMenuOpen(false)}>
+          <Link href="/2026" className="nav-annual" onClick={() => setMenuOpen(false)}>
             2026
           </Link>
           <Link href="/about" onClick={() => setMenuOpen(false)}>
@@ -197,20 +301,75 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
 
       <div className="home-main">
         <section className="hero" id="hero">
+          {/* Warm brass observatory LightRays behind PlanetScene & copy */}
+          <div className="hero-rays" aria-hidden="true">
+            {motionOK && (
+              <LightRays
+                raysOrigin="top-right"
+                raysColor="#d8bf9d"
+                raysSpeed={0.55}
+                lightSpread={0.78}
+                rayLength={1.65}
+                rayDensity={0.8}
+                tilt={-0.18}
+                raySharpness={0.35}
+                glow={0.5}
+                haze={0.28}
+                atmosphere={0}
+                intensity={0.44}
+                opacity={0.56}
+                fadeDistance={1.1}
+                followMouse={false}
+                cursorShadow={false}
+                clickPulse={false}
+                intro={false}
+                maxDevicePixelRatio={1}
+              />
+            )}
+          </div>
+
           <div className="hero-copy">
-            <p className="eyebrow">JAVA BACKEND ENGINEER / HOHHOT</p>
+            <p className="eyebrow">
+              <DecryptedText
+                text="BACKEND ENGINEER · PHOTOGRAPHER · HOHHOT"
+                animateOn="view"
+                sequential={true}
+                speed={28}
+              />
+            </p>
             <h1>
-              在系统与山海之间，
-              <br />
-              写一点自己的<span className="gold">星图</span>。
+              <BlurText
+                text="把秩序交给代码，"
+                animateBy="letters"
+                delay={34}
+                stepDuration={0.34}
+                trigger="load"
+                className="block"
+              />
+              <span>
+                把目光留给
+                <ShinyText
+                  text="山海与光"
+                  color="#d8bf9d"
+                  shineColor="#fff5e4"
+                  speed={4.4}
+                  className="gold"
+                />
+                。
+              </span>
             </h1>
             <p className="hero-lead">
-              这里是 lemon 的个人手记。记录代码与系统，也记录摄影、旅行，以及一些不按计划发生的灵感。
+              这里是 lemon 的数字手记——记录分布式架构与一线排障、开源实验、a6700 镜头里的山河，以及值得反复翻看的清醒时刻。
             </p>
             <div className="hero-actions">
-              <a className="link-main" href="#writing">
-                翻开手记 <span aria-hidden="true">↓</span>
-              </a>
+              <Magnet padding={26} magnetStrength={3.5} disabled={!motionOK}>
+                <a className="link-main" href="#writing">
+                  翻开手记 <span aria-hidden="true">↓</span>
+                </a>
+              </Magnet>
+              <Link className="link-quiet link-annual" href="/2026">
+                2026 年度唱片 ↗
+              </Link>
               <a className="link-quiet" href="#travel">
                 看看旅行 ↗
               </a>
@@ -218,32 +377,74 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
           </div>
 
           <div className="orbit-stage">
-            <div className="orbit-canvas">
+            {/* Tilted hairline elliptical star-track for desktop orbiting stations */}
+            <svg
+              className="orbit-guide-svg"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="39.5"
+                ry="27.5"
+                transform="rotate(-16 50 50)"
+                fill="none"
+                stroke="rgba(216, 191, 157, 0.16)"
+                strokeWidth="0.22"
+                strokeDasharray="1.1 1.6"
+              />
+            </svg>
+
+            <div className="orbit-canvas" title="拖拽旋转星球与星图">
               {!planetReady && <div className="orbit-fallback" aria-hidden="true" />}
-              <PlanetScene onReady={handlePlanetReady} />
+              <PlanetScene
+                onReady={handlePlanetReady}
+                onOrbitNudge={handleOrbitNudge}
+                onFirstDrag={handleFirstDrag}
+              />
             </div>
+
             <nav className="orbit-labels" aria-label="轨道导航">
-              <a className="orbit-label notes" href="#writing">
-                <span className="node" aria-hidden="true" />
-                <span className="cn">手记</span>
-                <span className="en">NOTES</span>
-              </a>
-              <a className="orbit-label work" href="#work">
-                <span className="node" aria-hidden="true" />
-                <span className="cn">作品</span>
-                <span className="en">WORK</span>
-              </a>
-              <a className="orbit-label travel" href="#travel">
-                <span className="node" aria-hidden="true" />
-                <span className="cn">旅行</span>
-                <span className="en">TRAVEL</span>
-              </a>
-              <a className="orbit-label about" href="#about">
-                <span className="node" aria-hidden="true" />
-                <span className="cn">关于</span>
-                <span className="en">ABOUT</span>
-              </a>
+              {ORBIT_STATIONS.map((station, idx) => (
+                <div
+                  key={station.id}
+                  ref={(el) => {
+                    orbitNodeRefs.current[idx] = el;
+                  }}
+                  className={`orbit-label-slot station-${station.id}`}
+                  onMouseEnter={() => {
+                    orbitPausedRef.current = true;
+                  }}
+                  onMouseLeave={() => {
+                    orbitPausedRef.current = false;
+                  }}
+                  onFocus={() => {
+                    orbitPausedRef.current = true;
+                  }}
+                  onBlur={() => {
+                    orbitPausedRef.current = false;
+                  }}
+                >
+                  <Magnet padding={16} magnetStrength={2.8} disabled={!motionOK}>
+                    <a className="orbit-label" href={station.href}>
+                      <span className="node" aria-hidden="true" />
+                      <span className="cn">{station.cn}</span>
+                      <span className="en">{station.en}</span>
+                    </a>
+                  </Magnet>
+                </div>
+              ))}
             </nav>
+
+            <div
+              className={`orbit-drag-hint${hasDragged ? ' is-hidden' : ''}`}
+              aria-hidden="true"
+            >
+              <span className="orbit-drag-dot" />
+              <span>DRAG TO ORBIT · 拖拽旋转星图</span>
+            </div>
           </div>
 
           <div className="hero-foot" aria-hidden="true">
@@ -327,26 +528,34 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
               </h2>
               <p>从答题卡扫描到 OMR 识别，再到这个博客。喜欢把麻烦的部分留在背后。</p>
             </div>
-            <div className="works" data-reveal style={{ '--delay': '.08s' } as CSSProperties}>
+            <div className="works works-spotlight" data-reveal style={{ '--delay': '.08s' } as CSSProperties}>
               {FEATURED_PROJECTS.map((project, index) => (
-                <a
-                  className="work"
-                  href={project.href}
+                <SpotlightCard
                   key={project.title}
-                  target="_blank"
-                  rel="noreferrer"
+                  theme="dark"
+                  spotlightColor="rgba(216, 191, 157, 0.16)"
+                  intensity={0.85}
+                  borderGlow={0.45}
+                  className="!rounded-2xl !p-0 !bg-[rgba(13,12,14,0.82)] !border-[rgba(238,232,221,0.12)]"
                 >
-                  <span className="work-no">{String(index + 1).padStart(2, '0')}</span>
-                  <div className="work-main">
-                    <p className="work-kind">{project.kind}</p>
-                    <h3>{project.title}</h3>
-                    <p className="work-desc">{project.description}</p>
-                  </div>
-                  <span className="work-tags">{project.tags.join(' / ')}</span>
-                  <span className="work-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
+                  <a
+                    className="work work-card"
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="work-no">{String(index + 1).padStart(2, '0')}</span>
+                    <div className="work-main">
+                      <p className="work-kind">{project.kind}</p>
+                      <h3>{project.title}</h3>
+                      <p className="work-desc">{project.description}</p>
+                    </div>
+                    <span className="work-tags">{project.tags.join(' / ')}</span>
+                    <span className="work-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </SpotlightCard>
               ))}
             </div>
           </div>
@@ -369,7 +578,7 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
                 眼睛才在线。
               </h2>
               <p>
-                青甘大环线，{tripCount} 段旅程，{frameCount} 帧。照片比记忆更诚实一点。
+                青甘大环线，<CountUp to={tripCount} from={0} duration={0.9} trigger="view" className="text-[#d8bf9d]" /> 段旅程，<CountUp to={frameCount} from={0} duration={1.1} trigger="view" className="text-[#d8bf9d]" /> 帧。照片比记忆更诚实一点。
               </p>
             </div>
             <div
@@ -385,13 +594,24 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
                   aria-label={`查看照片详情：${homePhotos[0].city}，${homePhotos[0].date}`}
                 >
                   <span className="photo-frame">
-                    <Image
-                      src={photoUrl(homePhotos[0].thumb || homePhotos[0].src)}
-                      alt={homePhotos[0].caption || `${homePhotos[0].city} · ${homePhotos[0].date}`}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 900px) 92vw, 520px"
-                    />
+                    <GlareHover
+                      width="100%"
+                      height="100%"
+                      background="transparent"
+                      borderRadius="13px"
+                      borderColor="transparent"
+                      glareColor="#e8d3b7"
+                      glareOpacity={0.14}
+                      transitionDuration={750}
+                    >
+                      <Image
+                        src={photoUrl(homePhotos[0].thumb || homePhotos[0].src)}
+                        alt={homePhotos[0].caption || `${homePhotos[0].city} · ${homePhotos[0].date}`}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 900px) 92vw, 520px"
+                      />
+                    </GlareHover>
                   </span>
                   <span className="photo-meta">
                     <strong>{homePhotos[0].city}</strong>
@@ -409,13 +629,24 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
                     aria-label={`查看照片详情：${photo.city}，${photo.date}`}
                   >
                     <span className="photo-frame">
-                      <Image
-                        src={photoUrl(photo.thumb || photo.src)}
-                        alt={photo.caption || `${photo.city} · ${photo.date}`}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 900px) 45vw, 250px"
-                      />
+                      <GlareHover
+                        width="100%"
+                        height="100%"
+                        background="transparent"
+                        borderRadius="13px"
+                        borderColor="transparent"
+                        glareColor="#e8d3b7"
+                        glareOpacity={0.14}
+                        transitionDuration={750}
+                      >
+                        <Image
+                          src={photoUrl(photo.thumb || photo.src)}
+                          alt={photo.caption || `${photo.city} · ${photo.date}`}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 900px) 45vw, 250px"
+                        />
+                      </GlareHover>
                     </span>
                     <span className="photo-meta">
                       <strong>{photo.city}</strong>
@@ -448,12 +679,27 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
               </h2>
               <div className="about-side">
                 <div className="about-person">
-                  <Image
-                    src="/images/avatar.jpg"
-                    alt="lemon 拿着相机对镜拍摄的头像"
-                    width={66}
-                    height={66}
-                  />
+                  <div className="about-avatar-orbit">
+                    {motionOK && (
+                      <div className="about-avatar-ring" aria-hidden="true">
+                        <CircularText
+                          text="LEMON • NIGHT ATLAS • HOHHOT • "
+                          spinDuration={28}
+                          onHover="slowDown"
+                          size={94}
+                          fontSize={7.5}
+                          fontWeight={600}
+                          color="rgba(216, 191, 157, 0.55)"
+                        />
+                      </div>
+                    )}
+                    <Image
+                      src="/images/avatar.jpg"
+                      alt="lemon 拿着相机对镜拍摄的头像"
+                      width={66}
+                      height={66}
+                    />
+                  </div>
                   <div>
                     <strong>lemon</strong>
                     <span>Java backend engineer / Hohhot</span>
@@ -463,9 +709,9 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
                   我是 lemon，一名住在呼和浩特的 Java 后端工程师。工作时把复杂系统拆开看，闲暇时喜欢摄影、旅行，以及把刚弄明白的东西写下来。
                 </p>
                 <div className="about-links">
-                  <a className="text-link" href="mailto:lengmodkx@gmail.com">
+                  <AtlasStarButton href="mailto:lengmodkx@gmail.com" forceDark={true}>
                     写封信给我 ↗
-                  </a>
+                  </AtlasStarButton>
                   <Link className="text-link" href="/about">
                     关于我
                   </Link>
@@ -519,5 +765,6 @@ export default function HomeView({ posts, travelPhotos, tripCount, frameCount }:
         onNavigate={(index) => setLightboxIndex(index)}
       />
     </div>
+    </ClickSpark>
   );
 }

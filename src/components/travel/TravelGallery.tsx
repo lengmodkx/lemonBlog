@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { BookOpen, MapTrifold, ClockCounterClockwise, X, MapPin } from '@phosphor-icons/react';
+import { X, MapPin } from '@phosphor-icons/react';
+import RubberSegment from '@/components/reactbits/RubberSegment';
+import CountUp from '@/components/reactbits/CountUp';
+import AtlasCard from '@/components/blog-ui/AtlasCard';
 import { useIsDarkTheme } from '@/lib/use-theme';
 import PhotoGrid from './PhotoGrid';
 import TimelineView from './TimelineView';
@@ -95,51 +98,54 @@ export default function TravelGallery({ photos, trips, videos, markers, province
       {/* stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { label: '照片', value: stats.photoCount, unit: '张', valueClass: 'text-xl' },
-          { label: '足迹', value: stats.cityCount, unit: '个城市', valueClass: 'text-xl' },
-          { label: '点亮', value: stats.provinceCount, unit: '个省份', valueClass: 'text-xl' },
-          {
-            label: '时间跨度',
-            value: stats.startDate ? `${stats.startDate.slice(0, 7)} ~ ${stats.endDate?.slice(0, 7)}` : '—',
-            unit: '',
-            valueClass: 'text-base md:text-xl whitespace-nowrap tabular-nums',
-          },
+          { label: '照片', num: stats.photoCount, unit: '张' },
+          { label: '足迹', num: stats.cityCount, unit: '个城市' },
+          { label: '点亮', num: stats.provinceCount, unit: '个省份' },
         ].map((item) => (
-          <div key={item.label} className="rounded-xl border border-border bg-card p-4">
-            <p className="text-xs text-muted-foreground">{item.label}</p>
-            <p className={`mt-1 font-semibold text-foreground ${item.valueClass}`}>
-              {item.value}
-              {item.unit && <span className="ml-1 text-xs font-normal text-muted-foreground">{item.unit}</span>}
+          <AtlasCard key={item.label} className="!p-4" spotlightIntensity={0.65} borderGlow={0.35}>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                {item.label}
+              </p>
+              <p className="mt-1.5 text-xl font-semibold text-foreground tabular-nums">
+                <CountUp to={item.num} from={0} duration={0.9} trigger="load" />
+                <span className="ml-1 text-xs font-normal text-muted-foreground">{item.unit}</span>
+              </p>
+            </div>
+          </AtlasCard>
+        ))}
+        <AtlasCard className="!p-4" spotlightIntensity={0.65} borderGlow={0.35}>
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+              时间跨度
+            </p>
+            <p className="mt-1.5 text-base md:text-lg font-semibold text-foreground whitespace-nowrap tabular-nums">
+              {stats.startDate ? `${stats.startDate.slice(0, 7)} ~ ${stats.endDate?.slice(0, 7)}` : '—'}
             </p>
           </div>
-        ))}
+        </AtlasCard>
       </div>
 
-      {/* view switch */}
-      <div className="flex items-center gap-2">
-        <div className="inline-flex rounded-lg border border-border p-1 bg-card">
-          {(
-            [
-              { key: 'journeys', label: '旅程', icon: BookOpen },
-              { key: 'map', label: '地图', icon: MapTrifold },
-              { key: 'timeline', label: '时间线', icon: ClockCounterClockwise },
-            ] as const
-          ).map(({ key, label, icon: Icon }) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => changeView(key)}
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm transition-colors ${
-                view === key
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <Icon size={16} />
-              {label}
-            </button>
-          ))}
-        </div>
+      {/* view switch (React Bits RubberSegment) */}
+      <div className="flex flex-wrap items-center gap-3">
+        <RubberSegment
+          items={[
+            { value: 'journeys', label: '旅程' },
+            { value: 'map', label: '地图' },
+            { value: 'timeline', label: '时间线' },
+          ]}
+          value={view}
+          onChange={(val) => changeView(val as ViewMode)}
+          trackColor={isDark ? '#121114' : '#eae4da'}
+          thumbColor={isDark ? '#d8bf9d' : '#8a5b30'}
+          textColor={isDark ? '#948e84' : '#756e63'}
+          activeTextColor={isDark ? '#1c150d' : '#fffaf2'}
+          size="sm"
+          radius={12}
+          inset={4}
+          equalSlots={true}
+          aria-label="切换旅行视图"
+        />
         <p className="text-xs text-muted-foreground hidden md:block">
           {view === 'map'
             ? '滚轮缩放、拖拽移动地图；点击城市圆点或省份查看照片'
