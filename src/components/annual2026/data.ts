@@ -162,19 +162,19 @@ export const CONCERT_BG_SRC = '/annual-2026/assets/concert_stage.jpg';
 export const MIDNIGHT_BG_SRC = '/annual-2026/assets/midnight_room.jpg';
 
 export const SUMMARY_MODAL_PAYLOAD: ModalPayload = {
-  tag: '2026 FULL-YEAR AUDIT · 364 DAYS',
+  tag: '2026 FULL-YEAR AUDIT · 365 DAYS',
   title: 'Lemon · 2026 全年核心数字总览',
   detail:
-    '从 2026-01-01 到 2026-12-30，364 天连续日记一天未断，累计落笔 774,116 字（峰值 11 月单月 184,376 字）；在 188 个编码日里与 7 个 AI Agent 协作消耗 21.94B Tokens（缓存命中率 97.3%，单日峰值 12·21 达 1.31B）。\n\n这一年跨越 8 省市最高抵达 3,817 米橡皮山垭口，走进 4 场演唱会现场与 1 夜高原民谣，完成 141 天、101,508 次锻炼动作与 52.41 公里跑步骑行，两天开源了 Atelier 67 并迎来博客「夜航星图」焕新。',
+    '从 2026-01-01 到 2026-12-31，365 天连续日记一天未断，累计落笔 775,199 字（峰值 11 月单月 184,376 字）；在 188 个编码日里与 7 个 AI Agent 协作消耗 21.99B Tokens（缓存命中率 97.3%，单日峰值 12·21 达 1.31B）。\n\n这一年跨越 8 省市最高抵达 3,817 米橡皮山垭口，走进 4 场演唱会现场与 1 夜高原民谣，完成 141 天、101,508 次锻炼动作与 52.41 公里跑步骑行，两天开源了 Atelier 67 并迎来博客「夜航星图」焕新。',
   metrics: [
-    ['364 / 364', '100% 连续全勤'],
-    ['21.94B', 'AI Tokens · 188 天'],
+    ['365 / 365', '100% 全年全勤'],
+    ['21.99B', 'AI Tokens · 188 天'],
     ['101,508 次', '141 天挥汗律动'],
   ],
 };
 
 export const MONTHS: MonthTelemetry[] = [
-  { m: '01', name: '1 月', zh: 16255, ex: 0, reps: 0, aiTokensM: 0.6, chips: ['郑钧跨年现场', '28 岁生日随笔', '364 天全勤起点'] },
+  { m: '01', name: '1 月', zh: 16255, ex: 0, reps: 0, aiTokensM: 0.6, chips: ['郑钧跨年现场', '28 岁生日随笔', '365 天全勤起点'] },
   { m: '02', name: '2 月', zh: 11693, ex: 0, reps: 0, aiTokensM: 0, chips: ['大理 · 香格里拉', '《恋曲 1990》', '三星堆青铜'] },
   { m: '03', name: '3 月', zh: 23035, ex: 0, reps: 0, aiTokensM: 33.2, chips: ['Rust 黑板软件', '赤峰招生重构', '开启 AI 编码流'] },
   { m: '04', name: '4 月', zh: 25846, ex: 0, reps: 0, aiTokensM: 252.6, chips: ['零停机 DevOps', '北京 · 崔健现场', '招生核心压测'] },
@@ -185,14 +185,14 @@ export const MONTHS: MonthTelemetry[] = [
   { m: '09', name: '9 月', zh: 65613, ex: 17, reps: 9770, aiTokensM: 1021.0, chips: ['三平台 12 KR 收口', 'AI 月耗破 10 亿', '28 km 户外骑行'] },
   { m: '10', name: '10 月', zh: 96818, ex: 9, reps: 4877, aiTokensM: 2259.3, chips: ['青甘 10 天自驾', 'AI-1 题库单日交付', '北京 · 凤凰传奇'] },
   { m: '11', name: '11 月', zh: 184376, ex: 10, reps: 5685, aiTokensM: 4896.0, chips: ['国产化 307 表', '锡盟 5 天全 HA', '单月 18.4 万字'] },
-  { m: '12', name: '12 月', zh: 124318, ex: 10, reps: 2830, aiTokensM: 10769.1, chips: ['开源 Atelier 67', 'AI 单月 10.77B', '博客 Night Atlas'] },
+  { m: '12', name: '12 月', zh: 125401, ex: 10, reps: 2830, aiTokensM: 10821.9, chips: ['开源 Atelier 67', 'AI 单月 10.82B', '博客 Night Atlas'] },
 ];
 
 export const CORE_METRIC_CARDS: CoreMetricCard[] = [
-  { label: '连续日记', unit: '天全勤', to: 364, pattern: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], hiCol: 11 },
-  { label: '全年落笔', unit: '累计字数', to: 774116, pattern: [1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 6, 4], hiCol: 10 },
+  { label: '连续日记', unit: '天全勤', to: 365, pattern: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], hiCol: 11 },
+  { label: '全年落笔', unit: '累计字数', to: 775199, pattern: [1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 6, 4], hiCol: 10 },
   { label: '全年挥汗', unit: '次动作', to: 101508, pattern: [0, 0, 0, 0, 4, 6, 5, 4, 3, 2, 2, 1], hiCol: 5 },
-  { label: 'AI 算力', unit: '188 天 · ccusage', to: 21.94, decimals: 2, suffix: 'B', pattern: [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 4, 6], hiCol: 11 },
+  { label: 'AI 算力', unit: '188 天 · ccusage', to: 21.99, decimals: 2, suffix: 'B', pattern: [0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 4, 6], hiCol: 11 },
 ];
 
 export const CONCERTS: ConcertTrack[] = [
@@ -503,15 +503,15 @@ export const CRAFT_CATEGORIES: CraftCategory[] = [
       },
       {
         tag: 'Self-hosted · 工作流',
-        heroStat: '364 天',
+        heroStat: '365 天',
         title: 'TREK 足迹 & Obsidian 系统',
         desc: '青甘轨迹自托管 · 数据驱动复盘',
         detail:
-          '12 月完成 TREK 足迹自托管部署并导入国庆青甘自驾轨迹；全年持续演进 Obsidian 个人知识库规范，用 frontmatter 驱动日常指标、运动打卡与周/月报自动统计，支撑起了 364 天一天未断的记录闭环。',
+          '12 月完成 TREK 足迹自托管部署并导入国庆青甘自驾轨迹；全年持续演进 Obsidian 个人知识库规范，用 frontmatter 驱动日常指标、运动打卡与周/月报自动统计，支撑起了 365 天一天未断的记录闭环。',
         metrics: [
-          ['364 天', 'Obsidian 零断更'],
+          ['365 天', 'Obsidian 全年零断更'],
           ['TREK', '青甘轨迹自托管'],
-          ['77.4 万字', '全年知识库沉淀'],
+          ['77.5 万字', '全年知识库沉淀'],
         ],
       },
     ],
@@ -578,20 +578,20 @@ export const AI_AGENTS_USED = [
 ];
 
 export const AI_MODELS_TOP: AiModelStat[] = [
-  { name: 'DeepSeek V4.1 Flash', displayTokens: '11.79B', pct: 100, share: '53.7%' },
-  { name: 'DeepSeek Flash', displayTokens: '5.29B', pct: 45, share: '24.1%' },
-  { name: 'Kimi for Coding', displayTokens: '3.62B', pct: 31, share: '16.5%' },
-  { name: 'MiniMax M3 系列', displayTokens: '506.5M', pct: 14, share: '2.3%' },
+  { name: 'DeepSeek V4.1 Flash', displayTokens: '11.84B', pct: 100, share: '53.8%' },
+  { name: 'DeepSeek Flash', displayTokens: '5.32B', pct: 45, share: '24.2%' },
+  { name: 'Kimi for Coding', displayTokens: '3.62B', pct: 31, share: '16.4%' },
+  { name: 'MiniMax M3 系列', displayTokens: '507.0M', pct: 14, share: '2.3%' },
   { name: 'K3 / K3.1 Pro', displayTokens: '259.8M', pct: 10, share: '1.2%' },
-  { name: 'Gemini 4 (Neon/Hyd)', displayTokens: '220.9M', pct: 9, share: '1.0%' },
-  { name: 'GPT-5 / GLM-5 / Claude', displayTokens: '172.5M', pct: 7, share: '0.8%' },
+  { name: 'Gemini 4 (Neon/Hyd)', displayTokens: '228.6M', pct: 9, share: '1.0%' },
+  { name: 'GPT-5 / GLM-5 / Claude', displayTokens: '172.4M', pct: 7, share: '0.8%' },
 ];
 
 export const AI_USAGE_LEDGER: AiLedgerHighlight[] = [
-  { label: '全年总计 Token', value: '21.94B', note: '188 个 AI 活跃编码日 · 28 个模型', tone: 'accent' },
-  { label: 'Prompt 缓存命中率', value: '97.3%', note: '21.34B Cache Read · 66.0M Output', tone: 'accent2' },
-  { label: '单日峰值 · 12-21', value: '1.31B', note: '12 月单月狂飙 10.77B Tokens', tone: 'default' },
-  { label: 'API 等效算力估值', value: '$1,193', note: '跨 7 款 AI Agent 协作（ccusage）', tone: 'default' },
+  { label: '全年总计 Token', value: '21.99B', note: '188 个 AI 活跃编码日 · 30 个模型', tone: 'accent' },
+  { label: 'Prompt 缓存命中率', value: '97.3%', note: '21.40B Cache Read · 66.3M Output', tone: 'accent2' },
+  { label: '单日峰值 · 12-21', value: '1.31B', note: '12 月单月狂飙 10.82B Tokens', tone: 'default' },
+  { label: 'API 等效算力估值', value: '$1,076', note: '跨 7 款 AI Agent 协作（ccusage）', tone: 'default' },
 ];
 
 export const REFLECTIONS: ReflectionEntry[] = [
@@ -634,8 +634,8 @@ export const REFLECTIONS: ReflectionEntry[] = [
 ];
 
 export const TRUE_FOCUS_ITEMS: KeywordItem[] = [
-  { word: '清醒', caption: '守住认知自主权，364 天每天和自己诚实复盘。' },
-  { word: '创造', caption: '21.94B AI 算力协同，从 1,972 TPS 政企高可用到两天开源 Atelier 67。' },
+  { word: '清醒', caption: '守住认知自主权，365 天每天和自己诚实复盘。' },
+  { word: '创造', caption: '21.99B AI 算力协同，从 1,972 TPS 政企高可用到两天开源 Atelier 67。' },
   { word: '远行', caption: '8 省市山川湖海，独驾 888 km 与 10 天青甘大环线。' },
   { word: '重启', caption: '5 月重启每日挥汗打卡，141 天累计 101,508 次动作与 52.4 km 奔行。' },
 ];
@@ -644,7 +644,7 @@ export const BENTO_STORIES: BentoStory[] = [
   {
     id: 'age',
     span: 'wide',
-    tag: '01·18 → 12·30 ｜ 生日随笔',
+    tag: '01·18 → 12·31 ｜ 生日随笔',
     big: '28 → 29 岁',
     tone: 'accent',
     sub: '《与自己并肩 见山川湖海》· 站在而立之前',
@@ -653,7 +653,7 @@ export const BENTO_STORIES: BentoStory[] = [
     metrics: [
       ['28 岁启程', '见山川湖海'],
       ['29 岁末尾', '而立序章'],
-      ['77.4 万字', '写给自己的信'],
+      ['77.5 万字', '写给自己的信'],
     ],
   },
   {
@@ -690,15 +690,15 @@ export const BENTO_STORIES: BentoStory[] = [
     id: 'sparks',
     span: 'wide',
     tag: '全年散落的微光 ｜ 真实善意',
-    big: '364 天微光',
+    big: '365 天微光',
     tone: 'default',
     sub: '岗什卡雪山手信 · 帮朋友改简历 · 每天落笔',
     detail:
-      '在岗什卡雪峰脚下扛着高原反应仍认真给老友们挑好纪念品；年末帮朋友反复打磨简历与面试题；还有 364 天里无论晴雨、每天打开本子认真记录的自己。',
+      '在岗什卡雪峰脚下扛着高原反应仍认真给老友们挑好纪念品；年末帮朋友反复打磨简历与面试题；还有 365 天里无论晴雨、每天打开本子认真记录的自己。',
     metrics: [
       ['雪山手信', '惦记每位老友'],
       ['简历打磨', '倾囊相助'],
-      ['364 / 364', '一天未断'],
+      ['365 / 365', '全年未断'],
     ],
   },
 ];

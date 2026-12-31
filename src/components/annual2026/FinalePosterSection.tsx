@@ -84,7 +84,7 @@ export default function FinalePosterSection({
                             “我们从来没有弄丢当年那个年轻的自己，只是学会了给他披一件更抗风、更挡雨的衣裳，然后并肩走向更远的地方。”
                           </blockquote>
                           <p className="hidden sm:block text-[13.5px] leading-[1.8]" style={{ color: 'var(--a-ink-2)' }}>
-                            从 1 月呼和浩特的失真吉他，到 10 月青甘 3,817 米的雪峰垭口，再到 21.94B AI 算力协同与年底开源的 Atelier 67——这一年所有认真生活过的证据，都在这里。
+                            从 1 月呼和浩特的失真吉他，到 10 月青甘 3,817 米的雪峰垭口，再到 21.99B AI 算力协同与年底开源的 Atelier 67——这一年所有认真生活过的证据，都在这里。
                           </p>
                         </div>
 
@@ -93,7 +93,7 @@ export default function FinalePosterSection({
                           style={{ borderColor: 'var(--a-border)', color: 'var(--a-ink-muted)' }}
                         >
                           <span>LEMON ARCHIVE · 2026</span>
-                          <span>364 / 364 DAYS</span>
+                          <span>365 / 365 DAYS</span>
                         </div>
                       </div>
                     </BorderGlow>
@@ -135,7 +135,7 @@ export default function FinalePosterSection({
                           />
                         </h2>
                         <p className="hidden sm:block text-[13.5px] leading-[1.72] mt-2" style={{ color: 'var(--a-ink-2)' }}>
-                          一面写着 77.4 万字的系统与秩序，一面奔赴 3,817 米的雪山与四场摇滚现场。
+                          一面写着 77.5 万字的系统与秩序，一面奔赴 3,817 米的雪山与四场摇滚现场。
                         </p>
 
                         <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
@@ -161,15 +161,15 @@ export default function FinalePosterSection({
                       >
                         <div>
                           <div className="font-annual-num text-lg sm:text-2xl font-bold" style={{ color: 'var(--a-ink)' }}>
-                            364 天
+                            365 天
                           </div>
                           <div className="text-[10px] sm:text-[11px]" style={{ color: 'var(--a-ink-muted)' }}>
-                            774,116 全年字数
+                            775,199 全年字数
                           </div>
                         </div>
                         <div>
                           <div className="font-annual-num text-lg sm:text-2xl font-bold" style={{ color: 'var(--a-accent)' }}>
-                            21.94B
+                            21.99B
                           </div>
                           <div className="text-[10px] sm:text-[11px]" style={{ color: 'var(--a-ink-muted)' }}>
                             AI Tokens · 188 天

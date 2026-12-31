@@ -22,8 +22,8 @@ interface HeroSectionProps {
 }
 
 const HERO_LOOP_HIGHLIGHTS = [
-  '2026.01.01 — 2026.12.30 · 364 天全勤',
-  '774,116 字 · 21.94B AI Tokens 协同',
+  '2026.01.01 — 2026.12.31 · 365 天全勤',
+  '775,199 字 · 21.99B AI Tokens 协同',
   '跨越 8 省市 · 翻越 3,817m 橡皮山垭口',
   '4 场现场演出 · 141 天挥汗 101,508 次',
 ];
@@ -128,7 +128,7 @@ export default function HeroSection({
               className="text-[14.5px] sm:text-[16.5px] leading-[1.78] max-w-[42ch] mb-6 sm:mb-7"
               style={{ color: 'var(--a-ink-2)' }}
             >
-              364 天零断更，77.4 万字沉淀，21.94B AI 算力同行，跨越 8 省市山河与 4 场摇滚现场。二十九岁不必急着写完所有答案，先把走过的路刻进纹路。
+              365 天零断更，77.5 万字沉淀，21.99B AI 算力同行，跨越 8 省市山河与 4 场摇滚现场。二十九岁不必急着写完所有答案，先把走过的路刻进纹路。
             </p>
 
             <dl
@@ -140,7 +140,7 @@ export default function HeroSection({
                   全勤记录
                 </dt>
                 <dd className="font-annual-num text-lg sm:text-xl font-bold mt-0.5" style={{ color: 'var(--a-ink)' }}>
-                  364 天
+                  365 天
                 </dd>
               </div>
               <div>
@@ -148,7 +148,7 @@ export default function HeroSection({
                   全年落笔
                 </dt>
                 <dd className="font-annual-num text-lg sm:text-xl font-bold mt-0.5" style={{ color: 'var(--a-ink)' }}>
-                  77.4 万字
+                  77.5 万字
                 </dd>
               </div>
               <div>
@@ -156,7 +156,7 @@ export default function HeroSection({
                   AI 算力
                 </dt>
                 <dd className="font-annual-num text-lg sm:text-xl font-bold mt-0.5" style={{ color: 'var(--a-accent)' }}>
-                  21.94B
+                  21.99B
                 </dd>
               </div>
               <div>
@@ -224,7 +224,7 @@ export default function HeroSection({
               aria-hidden="true"
             >
               <CircularText
-                text="2026 • 364 DAYS • UNBROKEN • LEMON • "
+                text="2026 • 365 DAYS • UNBROKEN • LEMON • "
                 spinDuration={18}
                 onHover="speedUp"
                 size={104}
@@ -348,7 +348,7 @@ export default function HeroSection({
                       <div className="flex items-end justify-between gap-4">
                         <div className="flex items-baseline">
                           <CountUp
-                            to={364}
+                            to={365}
                             from={0}
                             duration={1.35}
                             trigger="load"
@@ -359,7 +359,7 @@ export default function HeroSection({
                             className="font-annual-num text-xl font-semibold ml-1.5"
                             style={{ color: 'var(--a-accent)' }}
                           >
-                            /364
+                            /365
                           </span>
                         </div>
                         <div className="text-right pb-1">
@@ -389,7 +389,7 @@ export default function HeroSection({
                         </div>
                         <div>
                           <div className="font-annual-num text-base font-bold" style={{ color: 'var(--a-accent)' }}>
-                            21.94B
+                            21.99B
                           </div>
                           <div className="text-[11px] mt-0.5" style={{ color: 'var(--a-ink-muted)' }}>
                             AI Tokens
@@ -419,7 +419,7 @@ export default function HeroSection({
                           />
                         ))}
                       </span>
-                      <DecryptedText text="CAT. NO. 2026-364" animateOn="view" sequential={true} speed={40} />
+                      <DecryptedText text="CAT. NO. 2026-365" animateOn="view" sequential={true} speed={40} />
                     </div>
                   </div>
                 </BorderGlow>

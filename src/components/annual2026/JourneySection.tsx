@@ -325,7 +325,7 @@ export default function JourneySection({ theme, motionOK }: JourneySectionProps)
       {motionOK && (
         <div className="hidden lg:block relative z-10 py-5 overflow-hidden opacity-85" aria-hidden="true">
           <CurvedLoop
-            marqueeText="364 DAYS UNBROKEN ✦ 21.94B AI TOKENS ✦ 4 LIVE CONCERTS ✦ 8 PROVINCES ✦ ATELIER 67 ✦ 101,508 REPS"
+            marqueeText="365 DAYS UNBROKEN ✦ 21.99B AI TOKENS ✦ 4 LIVE CONCERTS ✦ 8 PROVINCES ✦ ATELIER 67 ✦ 101,508 REPS"
             speed={0.9}
             curveAmount={115}
             interactive={true}

@@ -198,7 +198,7 @@ export default function FlavorsReflectionsSection({
             style={{ color: 'var(--a-ink)' }}
           >
             <span className="font-annual-serif italic font-normal mr-1.5" style={{ color: 'var(--a-accent)' }}>
-              21.94B
+              21.99B
             </span>
             Tokens，与 6 次清醒
           </h2>
@@ -208,7 +208,7 @@ export default function FlavorsReflectionsSection({
         <div className="lg:hidden mb-3.5">
           <RubberSegment
             items={[
-              { value: 'ai', label: 'AI 算力 · 21.94B' },
+              { value: 'ai', label: 'AI 算力 · 21.99B' },
               { value: 'journal', label: '清醒手记 · 6 则' },
             ]}
             value={mobileTab}

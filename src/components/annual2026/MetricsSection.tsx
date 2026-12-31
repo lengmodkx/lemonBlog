@@ -37,7 +37,7 @@ export default function MetricsSection({ theme }: MetricsSectionProps) {
             className="text-[clamp(1.5rem,3.2vw,2.6rem)] font-bold leading-[1.16] tracking-[-0.03em]"
             style={{ color: 'var(--a-ink)' }}
           >
-            把 364 天折算成
+            把 365 天折算成
             <span className="font-annual-serif italic font-normal ml-1.5" style={{ color: 'var(--a-accent)' }}>
               发光的刻度
             </span>

@@ -125,14 +125,14 @@ export default function MomentsSection({ theme }: MomentsSectionProps) {
                 <div className="relative z-10 w-full max-w-[330px]">
                   <div className="flex h-2 rounded-full overflow-hidden gap-1">
                     <span style={{ width: '7.4%', backgroundColor: '#2DD4BF' }} />
-                    <span style={{ width: '48.3%', backgroundColor: '#F2C46D' }} />
-                    <span style={{ width: '31.5%', backgroundColor: '#F57F42' }} />
-                    <span style={{ width: '12.8%', backgroundColor: '#F04444' }} />
+                    <span style={{ width: '48.2%', backgroundColor: '#F2C46D' }} />
+                    <span style={{ width: '31.8%', backgroundColor: '#F57F42' }} />
+                    <span style={{ width: '12.6%', backgroundColor: '#F04444' }} />
                   </div>
                   <div className="flex justify-between font-annual-mono text-[10px] sm:text-[10.5px] text-white/75 mt-2">
                     <span>好 22</span>
                     <span>一般 144</span>
-                    <span>差 94</span>
+                    <span>差 95</span>
                     <span>很差 38</span>
                   </div>
                 </div>
