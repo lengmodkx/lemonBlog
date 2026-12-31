@@ -1,0 +1,324 @@
+.annual-2026-root {
+  background-color: var(--a-bg);
+  color: var(--a-ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100dvh;
+  overflow-x: clip;
+  position: relative;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.annual-2026-root .font-annual-serif {
+  font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+
+.annual-2026-root .font-annual-num {
+  font-family: "DIN Alternate", "Bahnschrift", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.annual-2026-root .font-annual-mono {
+  font-family: "JetBrains Mono", var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================================================
+   MOBILE NETEASE-STYLE FULL-SCREEN VERTICAL SNAP PAGER (< 1024px)
+   Desktop (>= 1024px) preserves the flowing multi-section editorial experience.
+   ============================================================================ */
+@media (max-width: 1023px) {
+  .annual-2026-root {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .annual-snap-main {
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .annual-snap-main::-webkit-scrollbar {
+    display: none;
+  }
+
+  .annual-snap-slide {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 68px !important;
+    padding-bottom: 34px !important;
+    overflow: hidden;
+    position: relative;
+  }
+}
+
+/* Subtle swipe-up prompt bounce on mobile story slides */
+@keyframes annualSwipeUp {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-5px); opacity: 0.9; }
+}
+
+.annual-swipe-cue {
+  animation: annualSwipeUp 2.2s ease-in-out infinite;
+}
+
+/* Ambient drifting aurora orbs */
+.annual-aurora-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.annual-aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  will-change: transform;
+  opacity: 0.42;
+  transition: background 0.8s ease;
+}
+
+.annual-orb-a {
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  top: -14vw;
+  left: -10vw;
+  animation: annualDriftA 22s ease-in-out infinite alternate;
+}
+
+.annual-orb-b {
+  width: 54vw;
+  height: 54vw;
+  max-width: 720px;
+  max-height: 720px;
+  top: 24vh;
+  right: -14vw;
+  animation: annualDriftB 26s ease-in-out infinite alternate;
+}
+
+.annual-orb-c {
+  width: 48vw;
+  height: 48vw;
+  max-width: 640px;
+  max-height: 640px;
+  bottom: -14vw;
+  left: 22vw;
+  animation: annualDriftC 24s ease-in-out infinite alternate;
+}
+
+@keyframes annualDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(7vw, 8vh, 0) scale(1.08); }
+}
+
+@keyframes annualDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1.04); }
+  100% { transform: translate3d(-8vw, 6vh, 0) scale(0.95); }
+}
+
+@keyframes annualDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(8vw, -7vh, 0) scale(1.1); }
+}
+
+/* Hero atmospheric layer */
+.annual-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.72) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, rgba(0, 0, 0, 0.72) 84%, transparent 100%);
+}
+
+.annual-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 60% at 28% 48%,
+    var(--a-scrim-center) 8%,
+    var(--a-scrim-mid) 44%,
+    transparent 86%
+  );
+}
+
+@media (max-width: 1024px) {
+  .annual-hero-art::after {
+    background: radial-gradient(
+      ellipse 94% 62% at 50% 42%,
+      var(--a-scrim-center) 16%,
+      var(--a-scrim-mid) 56%,
+      transparent 94%
+    );
+  }
+}
+
+.annual-fluted-ribs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.01) 6px,
+    rgba(0, 0, 0, 0.06) 13px,
+    rgba(255, 255, 255, 0.10) 17px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+}
+
+@keyframes annualSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes annualFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.annual-spin-slow { animation: annualSpin 20s linear infinite; }
+.annual-spin-fast { animation: annualSpin 4.8s linear infinite; }
+.annual-float { animation: annualFloat 6.4s ease-in-out infinite; }
+
+@keyframes annualEq {
+  0% { transform: scaleY(0.32); }
+  100% { transform: scaleY(1.18); }
+}
+
+.annual-eq-bar {
+  transform-origin: bottom center;
+  animation: annualEq 0.7s ease-in-out infinite alternate;
+}
+.annual-eq-bar:nth-child(2) { animation-delay: 0.14s; }
+.annual-eq-bar:nth-child(3) { animation-delay: 0.28s; }
+.annual-eq-bar:nth-child(4) { animation-delay: 0.42s; }
+.annual-eq-bar:nth-child(5) { animation-delay: 0.56s; }
+
+/* 3D Flippable Journey Postcard */
+.journey-flip-scene {
+  perspective: 1300px;
+}
+
+.journey-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.journey-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.journey-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* LiquidDrag optical glass edge lens on Reflection card */
+.annual-ld-lens {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  width: 54px;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(66, 200, 182, 0.08) 0%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(224, 185, 128, 0.12) 100%
+  );
+  backdrop-filter: blur(8px) saturate(190%);
+  -webkit-backdrop-filter: blur(8px) saturate(190%);
+  box-shadow:
+    -4px 0 18px rgba(66, 200, 182, 0.32),
+    4px 0 18px rgba(224, 82, 70, 0.30),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.72),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.45);
+  transition: opacity 0.22s ease;
+}
+
+/* Custom audio scrub range slider */
+.annual-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+.annual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s cubic-bezier(0.34, 1.44, 0.64, 1);
+}
+
+.annual-range::-webkit-slider-thumb:hover {
+  transform: scale(1.24);
+}
+
+.annual-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+.annual-scroll-progress {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.annual-spotlight {
+  --spotlight-card-surface: var(--a-surface);
+  --spotlight-card-border: var(--a-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annual-aurora-orb,
+  .annual-spin-slow,
+  .annual-spin-fast,
+  .annual-float,
+  .annual-eq-bar,
+  .annual-swipe-cue {
+    animation: none !important;
+  }
+}
